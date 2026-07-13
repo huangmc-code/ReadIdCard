@@ -1,0 +1,19 @@
+<service>
+    <id>CardProxy</id>
+    <name>读卡器代理服务</name>
+    <description>将 6046 端口请求转发到 6045 端口读卡器驱动服务</description>
+    
+    <executable>IdCardProxy.exe</executable>
+    <arguments></arguments>
+    
+    <log mode="roll-by-size">
+        <sizeThreshold>10240</sizeThreshold>
+        <keepFiles>8</keepFiles>
+    </log>
+    <logpath>C:\CardProxy\logs</logpath>
+    
+    <onfailure action="restart" delay="5 sec"/>
+    <startmode>Automatic</startmode>
+    
+    <env name="GO_ENV" value="production"/>
+</service>
